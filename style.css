@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #37474F; /* Dark blue-grey background */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    background-color: #546E7A; /* Lighter blue-grey container */
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    max-width: 90%;
+    width: 400px;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#gameBoard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 5px;
+    margin: 20px auto;
+    border: 5px solid #CFD8DC; /* Light grey border */
+    border-radius: 10px;
+    background-color: #CFD8DC;
+    width: 300px; /* Fixed width for the grid */
+    height: 300px; /* Fixed height for the grid */
+}
+
+.cell {
+    background-color: #ECEFF1; /* Off-white cell background */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: #D32F2F; /* Red color for X */
+}
+
+.cell.x {
+    color: #D32F2F; /* Red for 'X' */
+}
+
+.cell.o {
+    color: #4CAF50; /* Green for 'O' */
+}
+
+.cell:hover:not(.x):not(.o) {
+    background-color: #E0E0E0; /* Slightly darker on hover */
+}
+
+#message {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-top: 20px;
+    height: 30px;
+}
+
+#turn-info {
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 10px;
+    height: 25px;
+}
+
+#resetBtn {
+    font-family: 'Inter', sans-serif;
+    background-color: #EF5350; /* Red button color */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-transform: uppercase;
+}
+
+#resetBtn:hover {
+    background-color: #E53935; /* Darker red on hover */
+    transform: translateY(-2px);
+}
+
+.score-card {
+    margin-top: 30px;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        max-width: 100%;
+    }
+    #gameBoard {
+        width: 250px;
+        height: 250px;
+    }
+    .cell {
+        font-size: 3em;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    #resetBtn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
